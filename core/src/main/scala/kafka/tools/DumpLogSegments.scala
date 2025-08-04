@@ -671,7 +671,7 @@ object DumpLogSegments {
     lazy val isDeepIteration: Boolean = options.has(deepIterationOpt) || shouldPrintDataLog
     lazy val verifyOnly: Boolean = options.has(verifyOpt)
     lazy val indexSanityOnly: Boolean = options.has(indexSanityOpt)
-    lazy val files: Array[String] = options.valueOf(filesOpt).split(",")
+    lazy val files: Array[String] = options.valueOf(filesOpt).split(",").map(_.trim)// map(_.trim) remove accidental spaces 
     lazy val maxMessageSize: Int = options.valueOf(maxMessageSizeOpt).intValue()
     lazy val maxBytes: Int = options.valueOf(maxBytesOpt).intValue()
 
